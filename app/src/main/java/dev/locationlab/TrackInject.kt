@@ -568,6 +568,14 @@ internal class TrackInjectService : Service() {
 
     override fun onDestroy() {
         if (TrackInjectState.running) stopInjecting()
+        // 系统销毁服务（Doze / MIUI·HyperOS 深度睡眠会直接 destroyService）时，
+        // stopInjecting() 会顺手把看门狗闹钟取消掉，导致注入被拆了以后永远不回来。
+        // 这里只要用户没有主动停止（prefs.running 仍为 true），就把看门狗重新挂上，
+        // 让 2 分钟后的闹钟按上次进度把注入拉起来续跑。
+        if (prefs.getBoolean("running", false)) {
+            InjectWatchdogReceiver.schedule(this, true)
+            Log.w(TAG, "service destroyed while running → 已重新挂上 watchdog，稍后自动续跑")
+        }
         scope.cancel()
         super.onDestroy()
     }
