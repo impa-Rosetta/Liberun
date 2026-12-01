@@ -25,6 +25,7 @@ adb -s "$SERIAL" shell getprop ro.product.cpu.abi        # 期望含 arm64 或 a
 adb -s "$SERIAL" shell getprop ro.build.version.sdk      # 期望 >= 26
 adb -s "$SERIAL" shell getprop ro.build.version.release
 adb -s "$SERIAL" shell getprop ro.build.version.ota      # 鸿蒙会显示形如 HBP-AL00 4.2.0.x
+adb -s "$SERIAL" shell settings get secure location_mode # 期望 3；为 0 时测试源会被系统停用
 ```
 
 判定表：

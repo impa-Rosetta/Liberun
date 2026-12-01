@@ -137,16 +137,21 @@ app/src/main/java/dev/locationlab/
 ## 🛠 自己构建
 
 ```bash
-# 需要 JDK 17/21 + Android SDK Platform 35 + Build Tools 35.0.0
-echo "sdk.dir=/path/to/Android/Sdk" > local.properties
-echo "AMAP_API_KEY=你的高德Key" >> local.properties    # 可留空，地图降级为 OSM
+# 工具链：JDK 17 或 21（21 已验证）+ Android SDK Platform 35 + Build Tools 35.0.0
+export JAVA_HOME=/path/to/jdk-21          # 构建用的 JDK
+export GRADLE_USER_HOME=~/.gradle         # 可选：复用依赖缓存，之后可加 --offline
+export LOCATIONLAB_GRADLE_MIRROR=1        # 可选：国内 Maven 镜像
+
+printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+[ -n "$AMAP_API_KEY" ] && printf 'AMAP_API_KEY=%s\n' "$AMAP_API_KEY" >> local.properties
 
 ./gradlew :app:assembleDebug
 # 产物: app/build/outputs/apk/debug/app-debug.apk
 ```
 
-首次构建需要联网拉依赖；之后可 `--offline`。
-依赖已在本地缓存时，也可以指定 `GRADLE_USER_HOME` 复用缓存。
+- 首次构建需要联网拉依赖；之后可加 `--offline`
+- **`local.properties` 不能带 UTF-8 BOM**，否则 Key 读不到（Windows PowerShell 常见坑，见 [AMAP_KEY.md](docs/AMAP_KEY.md)）
+- 没填 Key 也能构建，只是地图降级为 OpenStreetMap
 
 ---
 
