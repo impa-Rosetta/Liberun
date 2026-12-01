@@ -72,6 +72,7 @@ adb shell am start -n dev.locationlab/.MainActivity
 | [**用户手册**](docs/USER_GUIDE.md) | 使用者 | 安装、首次配置、跑圈/定点全流程、参数校准、FAQ、清理 |
 | [**鸿蒙设置指南**](docs/HARMONYOS_SETUP.md) | 华为/鸿蒙用户 | HarmonyOS 4.2.0 逐项菜单路径 + adb 等价命令 + 自检脚本 |
 | [**高德 Key 申请**](docs/AMAP_KEY.md) | 首次构建者 | 实名、建 Key、取 SHA-1、鉴权失败对照表 |
+| [**故障排查**](docs/TROUBLESHOOTING.md) | 定位乱跳 / 用不了的人 | 14 项必做设置、乱跳分类、一键诊断脚本、原理解释 |
 | [**Agent 部署手册**](docs/AGENT_RUNBOOK.md) | 自动化 agent | 前置检查 → 快照 → 安装 → 配置 → 验证（G1–G6）→ 还原，含错误矩阵与一键脚本 |
 | [**长测记录**](docs/LONGTEST.md) | 想了解稳定性的人 | 12 分钟单调性长测 + 崩溃续跑实测数据 |
 | [AGENTS.md](AGENTS.md) | agent 入口 | 项目事实、adb 控制面、禁止事项 |

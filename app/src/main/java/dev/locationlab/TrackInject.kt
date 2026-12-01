@@ -228,6 +228,7 @@ internal class TrackInjectService : Service() {
             return
         }
         val report = StringBuilder()
+        val failed = mutableListOf<String>()
         for (name in PROVIDERS) {
             // 自愈：先清掉上次残留（含 enabled=false 的 stub），再建源
             runCatching { manager.setTestProviderEnabled(name, false) }
@@ -238,6 +239,7 @@ internal class TrackInjectService : Service() {
                 added += name
                 report.append(name).append(":OK ")
             } catch (error: RuntimeException) {
+                failed.add(name)
                 report.append(name).append(':').append(error.javaClass.simpleName).append(' ')
                 Log.w(TAG, "add/enable failed: $name", error)
             }
@@ -410,7 +412,11 @@ internal class TrackInjectService : Service() {
                 TrackInjectState.status = String.format(
                     Locale.ROOT,
                     "%s %.0f 米 / %d 圈 · 配速 %s · %.6f,%.6f · %.0f°",
-                    if (errors == 0) "注入中" else "部分失败",
+                    when {
+                        failed.isNotEmpty() -> "部分失败：" + failed.joinToString("/")
+                        errors == 0 -> "注入中"
+                        else -> "部分失败"
+                    },
                     distanceMeters, TrackInjectState.laps,
                     formatPace(TrackInjectState.paceSecondsPerKm), latitude, longitude, bearingDeg,
                 )
@@ -497,6 +503,7 @@ internal class TrackInjectService : Service() {
         job = null
         val manager = getSystemService(LocationManager::class.java)
         val report = StringBuilder()
+        val failed = mutableListOf<String>()
         if (manager != null) {
             // 不依赖 added：即使服务被系统重启过，也把三个 provider 都尝试清一遍
             for (name in (added + PROVIDERS).distinct()) {

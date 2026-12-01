@@ -2,7 +2,7 @@
 
 > 版本：1.0 · 适用包名 `dev.locationlab` · 应用显示名 `Liberun`
 
-> 配套文档：[鸿蒙 / HarmonyOS 设置指南](HARMONYOS_SETUP.md) · [高德 Key 申请](AMAP_KEY.md) · [Agent 部署手册](AGENT_RUNBOOK.md)
+> 配套文档：[鸿蒙 / HarmonyOS 设置指南](HARMONYOS_SETUP.md) · [高德 Key 申请](AMAP_KEY.md) · [故障排查](TROUBLESHOOTING.md) · [Agent 部署手册](AGENT_RUNBOOK.md)
 
 Liberun 把「一条跑圈轨迹」或「一个固定坐标」当作本机定位，用于在自有设备上测试定位相关能力。
 它只使用 Android 官方的模拟位置（test provider）机制，不改系统、不改其他 App、需要 root 的步骤一律没有。
@@ -189,6 +189,7 @@ echo "AMAP_API_KEY=你的高德Key" >> local.properties   # 可选，见第 8 �
 | 蓝线比跑道大/小 | 见 4.3 校准口诀 |
 | 定点模式"看起来没生效"，别的 App 还是真实位置 | 新版已给定点加微动；若仍无效，说明该 App 用的是 HMS 自有定位通道（不走 Android provider），任何模式都影响不到它 |
 | `adb install` 卡住不动 | 手机弹了安装确认框，解锁点「允许」；鸿蒙需先关闭「纯净模式」 |
+| 换手机后定位**来回跳** | 见 [故障排查](TROUBLESHOOTING.md)：通常是还有第二个模拟定位 App 在抢，或某个 provider 没顶替 |
 
 ---
 
