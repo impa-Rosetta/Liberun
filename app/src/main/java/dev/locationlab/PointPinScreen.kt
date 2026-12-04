@@ -1,4 +1,4 @@
-﻿package dev.locationlab
+package dev.locationlab
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -66,6 +66,18 @@ internal fun PointPinScreen(onClose: () -> Unit) {
                                 fontWeight = if (pin != null) FontWeight.Medium else FontWeight.Normal,
                                 color = if (pin != null) Glass.Label else Glass.TertiaryLabel,
                             )
+                            // 系统定位统一是 WGS-84，高德地图显示的是 GCJ-02，同一个点两套数字差 500~700 米。
+                            // 两行都写出来，方便和高德地图里的坐标直接对照。
+                            pin?.let {
+                                Text(
+                                    String.format(
+                                        Locale.ROOT, "GCJ-02  %.6f, %.6f（高德地图显示值）",
+                                        wgsToGcj(it).latitude, wgsToGcj(it).longitude,
+                                    ),
+                                    fontSize = 11.sp,
+                                    color = Glass.TertiaryLabel,
+                                )
+                            }
                             Text(formatClock(elapsed), fontSize = 26.sp, fontWeight = FontWeight.Medium, color = Glass.Label)
                         }
                         OutlinedButton(
